@@ -1,0 +1,36 @@
+{
+  "name": "coolify-deploy-mcp-server",
+  "version": "1.0.0",
+  "description": "MCP server for deploying applications to Coolify",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "mcp",
+    "server",
+    "coolify",
+    "deployment",
+    "docker",
+    "postgres"
+  ],
+  "author": "Claude",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "axios": "^1.6.0",
+    "zod": "^3.22.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.0.0"
+  },
+  "bin": {
+    "coolify-deploy-mcp": "./dist/index.js"
+  }
+}
