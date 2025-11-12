@@ -1,0 +1,36 @@
+{
+  "name": "coolify-mcp-server",
+  "version": "1.0.0",
+  "description": "MCP server for robust Coolify deployments with Node.js and PostgreSQL",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "coolify-mcp": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "start": "node dist/index.js",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "coolify",
+    "deployment",
+    "nodejs",
+    "postgresql",
+    "devops"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "axios": "^1.6.0",
+    "axios-retry": "^4.0.0",
+    "zod": "^3.22.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.0"
+  }
+}

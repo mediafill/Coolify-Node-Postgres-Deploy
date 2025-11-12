@@ -1,0 +1,29 @@
+# Basic Node.js Application with PostgreSQL
+# This example shows a minimal Node.js backend connected to a Coolify-managed PostgreSQL database
+
+version: '3.8'
+
+services:
+  backend:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      # The DATABASE_URL will be provided by Coolify
+      # Format: postgresql://user:password@{db_uuid}:5432/database
+      - DATABASE_URL=${DATABASE_URL}
+      - NODE_ENV=production
+      - PORT=3000
+
+    # Health check is crucial for Coolify to know when the app is ready
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+    restart: unless-stopped
+
+# Note: Database is managed separately by Coolify
+# Use the internal_db_url provided when creating the PostgreSQL database

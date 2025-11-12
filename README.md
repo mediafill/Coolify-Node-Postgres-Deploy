@@ -1,3 +1,50 @@
+# Coolify Node.js + PostgreSQL Deployment
+
+This repository provides comprehensive tools and documentation for deploying Node.js applications with PostgreSQL databases to Coolify.
+
+## 🚀 Quick Start: MCP Server (Recommended)
+
+We've built a robust Model Context Protocol (MCP) server that makes Coolify deployments incredibly easy. Deploy your entire Node.js + PostgreSQL stack with a single command!
+
+### Installation
+
+```bash
+npm install
+npm run build
+```
+
+### Deploy in One Command
+
+```bash
+# Configure once
+export COOLIFY_URL="https://coolify.example.com"
+export COOLIFY_API_KEY="your-api-key"
+
+# Deploy your stack
+# Use with Claude Desktop, Claude Code, or any MCP-compatible client
+```
+
+### Features
+
+- ✅ One-command deployment of Node.js + PostgreSQL stacks
+- ✅ Automatic retries with exponential backoff
+- ✅ Built-in health checks and monitoring
+- ✅ Smart defaults (auto-selects servers/destinations)
+- ✅ Comprehensive error handling
+- ✅ 12 tools for complete deployment control
+
+### Documentation
+
+- **[MCP_README.md](MCP_README.md)** - Complete MCP server documentation and API reference
+- **[USAGE_GUIDE.md](USAGE_GUIDE.md)** - Step-by-step usage guide with examples
+- **[examples/](examples/)** - Docker Compose templates and Dockerfiles
+
+## 📚 Alternative: Manual Deployment Guide
+
+If you prefer to understand the underlying API calls or need more control, see the detailed API reference below.
+
+---
+
 # 1.0 Coolify API Reference for Deployment
 
 The core of this automated workflow is the agent's ability to interact with the Coolify API. This section provides an annotated reference for the critical API endpoints and their corresponding curl commands required to deploy a Node.js and PostgreSQL application. The API is accessed with a bearer token for authorization.10 The commands are designed to be executed by the Claude Code agent, which will dynamically generate the required parameters. The use of a JSON parsing tool like jq is indispensable for extracting dynamic data from API responses, which is necessary for chaining commands together.21
